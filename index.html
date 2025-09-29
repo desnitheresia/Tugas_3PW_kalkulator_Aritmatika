@@ -2,84 +2,85 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Kalkulator Sederhana</title>
+  <title>Kalkulator Aritmatika</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-100 flex items-center justify-center min-h-screen">
 
-  <div class="bg-white shadow-2xl rounded-2xl p-6 w-80">
-    <h2 class="text-2xl font-bold text-center text-blue-600 mb-4">Kalkulator</h2>
-
-    <!-- Layar -->
+  <div class="bg-white shadow-lg rounded-2xl p-6 w-full max-w-md">
+    <h2 class="text-2xl font-bold text-center text-blue-600 mb-6">Kalkulator Aritmatika</h2>
+    
+    <!-- Input -->
     <div class="mb-4">
-      <input 
-        id="layar" 
-        type="text" 
-        class="w-full p-3 text-right text-xl border rounded-lg bg-gray-50 focus:outline-none" 
-        disabled 
-      />
+      <label for="bil1" class="block font-medium text-gray-700">Bilangan 1</label>
+      <input type="number" id="bil1" class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none">
     </div>
 
-    <!-- Tombol -->
-    <div class="grid grid-cols-4 gap-3">
-      <button onclick="tambahInput('7')" class="btn">7</button>
-      <button onclick="tambahInput('8')" class="btn">8</button>
-      <button onclick="tambahInput('9')" class="btn">9</button>
-      <button onclick="tambahInput('/')" class="btn-op">÷</button>
-
-      <button onclick="tambahInput('4')" class="btn">4</button>
-      <button onclick="tambahInput('5')" class="btn">5</button>
-      <button onclick="tambahInput('6')" class="btn">6</button>
-      <button onclick="tambahInput('*')" class="btn-op">×</button>
-
-      <button onclick="tambahInput('1')" class="btn">1</button>
-      <button onclick="tambahInput('2')" class="btn">2</button>
-      <button onclick="tambahInput('3')" class="btn">3</button>
-      <button onclick="tambahInput('-')" class="btn-op">−</button>
-
-      <button onclick="tambahInput('0')" class="btn">0</button>
-      <button onclick="tambahInput('.')" class="btn">.</button>
-      <button onclick="hitung()" class="btn-hasil">=</button>
-      <button onclick="tambahInput('+')" class="btn-op">+</button>
+    <div class="mb-4">
+      <label for="bil2" class="block font-medium text-gray-700">Bilangan 2</label>
+      <input type="number" id="bil2" class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none">
     </div>
 
-    <!-- Tombol Clear -->
-    <div class="mt-4">
-      <button onclick="hapus()" class="w-full py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-semibold">C</button>
+    <!-- Tombol Operasi -->
+    <div class="grid grid-cols-4 gap-2 mb-6">
+      <button onclick="hitung('+')" class="bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg">+</button>
+      <button onclick="hitung('-')" class="bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg">−</button>
+      <button onclick="hitung('*')" class="bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg">×</button>
+      <button onclick="hitung('/')" class="bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg">÷</button>
+    </div>
+
+    <!-- Tombol Reset -->
+    <div class="mb-6">
+      <button onclick="resetKalkulator()" class="w-full bg-red-500 hover:bg-red-600 text-white py-2 rounded-lg">Reset</button>
+    </div>
+
+    <!-- Output -->
+    <div class="text-center">
+      <h3 class="text-lg font-semibold text-gray-700">Hasil:</h3>
+      <span id="hasil" class="text-2xl font-bold text-green-600">0</span>
     </div>
   </div>
 
   <script>
-    function tambahInput(val) {
-      document.getElementById("layar").value += val;
-    }
+    function hitung(operator) {
+      let bil1 = parseFloat(document.getElementById("bil1").value);
+      let bil2 = parseFloat(document.getElementById("bil2").value);
+      let hasil = 0;
 
-    function hitung() {
-      let ekspresi = document.getElementById("layar").value;
-      try {
-        let hasil = eval(ekspresi); // ⚠️ hanya untuk demo sederhana
-        document.getElementById("layar").value = hasil;
-      } catch {
-        alert("Ekspresi tidak valid!");
+      if (isNaN(bil1) || isNaN(bil2)) {
+        alert("Masukkan kedua bilangan terlebih dahulu!");
+        return;
       }
+
+      switch (operator) {
+        case '+':
+          hasil = bil1 + bil2;
+          break;
+        case '-':
+          hasil = bil1 - bil2;
+          break;
+        case '*':
+          hasil = bil1 * bil2;
+          break;
+        case '/':
+          if (bil2 === 0) {
+            alert("Tidak bisa dibagi dengan nol!");
+            return;
+          }
+          hasil = bil1 / bil2;
+          break;
+      }
+
+      document.getElementById("hasil").textContent = hasil;
     }
 
-    function hapus() {
-      document.getElementById("layar").value = "";
+    function resetKalkulator() {
+      document.getElementById("bil1").value = "";
+      document.getElementById("bil2").value = "";
+      document.getElementById("hasil").textContent = "0";
     }
   </script>
 
-  <style>
-    .btn {
-      @apply bg-gray-200 hover:bg-gray-300 text-lg font-semibold py-2 rounded-lg;
-    }
-    .btn-op {
-      @apply bg-blue-400 hover:bg-blue-500 text-white text-lg font-bold py-2 rounded-lg;
-    }
-    .btn-hasil {
-      @apply bg-green-500 hover:bg-green-600 text-white text-lg font-bold py-2 rounded-lg;
-    }
-  </style>
-
 </body>
 </html>
+
